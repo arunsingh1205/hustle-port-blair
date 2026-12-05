@@ -15,7 +15,11 @@ rep("const t2 = $('title2'); if (t2 && t2.offsetParent !== null && getComputedSt
 
 # engine sound: silent on foot, a faint soft hum when parked (it was a constant clicky "t-t-t-t" at idle)
 rep("SND.g.gain.setTargetAtTime(0.018 + throttle * 0.018 + Math.min(v, 15) * 0.0007, t, 0.15);",
-    "const idle = v < 0.4 && throttle < 0.05; SND.g.gain.setTargetAtTime(window.__onFoot ? 0 : idle ? 0.004 : 0.012 + throttle * 0.016 + Math.min(v, 15) * 0.0007, t, 0.25);")
+    "const idle = v < 0.4 && throttle < 0.05; SND.g.gain.setTargetAtTime(window.__onFoot ? 0 : idle ? 0.004 : 0.012 + throttle * 0.016 + Math.min(v, 15) * 0.0007, t, 0.25); if (SND.lg) SND.lg.gain.setTargetAtTime(window.__onFoot ? 0 : idle ? 0.0008 : 0.009, t, 0.25);")
+# the engine's putt-putt wobble rides on top of its volume: keep a handle so it goes quiet too
+rep("Object.assign(SND, { o1, o2, f, g, lfo });", "Object.assign(SND, { o1, o2, f, g, lfo, lg });")
+# crickets removed: their pulse was added on top of a zero volume, so they ticked all day long
+rep("o.connect(og); og.connect(SND.master); o.start(); lfo.start(); AMB.cricket = og;", "AMB.cricket = og; /* crickets off */")
 rep("SND.f.frequency.setTargetAtTime(380 + v * 22 + throttle * 220, t, 0.1);",
     "SND.f.frequency.setTargetAtTime((v < 0.4 && throttle < 0.05) ? 160 : 380 + v * 22 + throttle * 220, t, 0.1);")
 

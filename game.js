@@ -1052,14 +1052,14 @@ function sndInit() {
     const g = c.createGain(); g.gain.value = 0.03; const g2 = c.createGain(); g2.gain.value = 0.5;
     const lfo = c.createOscillator(); lfo.type = 'sine'; const lg = c.createGain(); lg.gain.value = 0.009; lfo.connect(lg); lg.connect(g.gain);
     o1.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(master); o1.start(); o2.start(); lfo.start();
-    Object.assign(SND, { o1, o2, f, g, lfo });
+    Object.assign(SND, { o1, o2, f, g, lfo, lg });
   } catch (e) { SND.ctx = null; }
 }
 function sndEngine(throttle) {
   if (!SND.o1) return; { const nowMs = performance.now(); if (nowMs - (SND.lastE || 0) < 100) return; SND.lastE = nowMs; } const c = SND.ctx, t = c.currentTime, v = Math.abs(car.speed);
   const rpm = 26 + v * 3.1 + throttle * 9 + (v > 9 ? -6 : 0);
   SND.o1.frequency.setTargetAtTime(rpm, t, 0.08); SND.o2.frequency.setTargetAtTime(rpm * 0.5, t, 0.08); SND.lfo.frequency.setTargetAtTime(rpm * 0.25, t, 0.08);
-  const idle = v < 0.4 && throttle < 0.05; SND.g.gain.setTargetAtTime(window.__onFoot ? 0 : idle ? 0.004 : 0.012 + throttle * 0.016 + Math.min(v, 15) * 0.0007, t, 0.25); SND.f.frequency.setTargetAtTime((v < 0.4 && throttle < 0.05) ? 160 : 380 + v * 22 + throttle * 220, t, 0.1);
+  const idle = v < 0.4 && throttle < 0.05; SND.g.gain.setTargetAtTime(window.__onFoot ? 0 : idle ? 0.004 : 0.012 + throttle * 0.016 + Math.min(v, 15) * 0.0007, t, 0.25); if (SND.lg) SND.lg.gain.setTargetAtTime(window.__onFoot ? 0 : idle ? 0.0008 : 0.009, t, 0.25); SND.f.frequency.setTargetAtTime((v < 0.4 && throttle < 0.05) ? 160 : 380 + v * 22 + throttle * 220, t, 0.1);
 }
 function sndNoise(vol, dur, freq) {
   if (!SND.ctx) return; const c = SND.ctx, n = Math.floor(c.sampleRate * dur), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
@@ -2725,7 +2725,7 @@ function ambInit() {
   const noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   const mk = (freq, type, q) => { const s = c.createBufferSource(); s.buffer = noise; s.loop = true; const f = c.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q || 0.7; const g = c.createGain(); g.gain.value = 0; s.connect(f); f.connect(g); g.connect(SND.master); s.start(); return { g, f }; };
   AMB.sea = mk(500, 'lowpass'); AMB.rain = mk(2500, 'bandpass', 0.4); AMB.city = mk(300, 'lowpass');
-  const o = c.createOscillator(), og = c.createGain(), lfo = c.createOscillator(), lg = c.createGain(); o.type = 'sine'; o.frequency.value = 3900; lfo.type = 'sine'; lfo.frequency.value = 7; lg.gain.value = 0.0012; og.gain.value = 0; lfo.connect(lg); lg.connect(og.gain); o.connect(og); og.connect(SND.master); o.start(); lfo.start(); AMB.cricket = og;
+  const o = c.createOscillator(), og = c.createGain(), lfo = c.createOscillator(), lg = c.createGain(); o.type = 'sine'; o.frequency.value = 3900; lfo.type = 'sine'; lfo.frequency.value = 7; lg.gain.value = 0.0012; og.gain.value = 0; lfo.connect(lg); lg.connect(og.gain); AMB.cricket = og; /* crickets off */
 }
 function tickAmbient(dt) {
   if (!SND.ctx || SND.ctx.state !== 'running') return; ambInit(); if (!AMB.on) return; const c = SND.ctx, now = c.currentTime;
