@@ -1059,7 +1059,7 @@ function sndEngine(throttle) {
   if (!SND.o1) return; { const nowMs = performance.now(); if (nowMs - (SND.lastE || 0) < 100) return; SND.lastE = nowMs; } const c = SND.ctx, t = c.currentTime, v = Math.abs(car.speed);
   const rpm = 26 + v * 3.1 + throttle * 9 + (v > 9 ? -6 : 0);
   SND.o1.frequency.setTargetAtTime(rpm, t, 0.08); SND.o2.frequency.setTargetAtTime(rpm * 0.5, t, 0.08); SND.lfo.frequency.setTargetAtTime(rpm * 0.25, t, 0.08);
-  SND.g.gain.setTargetAtTime(0.018 + throttle * 0.018 + Math.min(v, 15) * 0.0007, t, 0.15); SND.f.frequency.setTargetAtTime(380 + v * 22 + throttle * 220, t, 0.1);
+  const idle = v < 0.4 && throttle < 0.05; SND.g.gain.setTargetAtTime(window.__onFoot ? 0 : idle ? 0.004 : 0.012 + throttle * 0.016 + Math.min(v, 15) * 0.0007, t, 0.25); SND.f.frequency.setTargetAtTime((v < 0.4 && throttle < 0.05) ? 160 : 380 + v * 22 + throttle * 220, t, 0.1);
 }
 function sndNoise(vol, dur, freq) {
   if (!SND.ctx) return; const c = SND.ctx, n = Math.floor(c.sampleRate * dur), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);

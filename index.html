@@ -31,19 +31,19 @@ body.touch #toast{top:19%;font-size:13px}
 body.touch #count{font-size:70px}
 body.touch #banner{transform:translate(-50%,-50%) scale(.7)}
 #jzone{display:none}
-#joy{position:absolute;width:30vh;height:30vh;margin:-15vh 0 0 -15vh;border-radius:50%;background:rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.55);display:none}
+#joy{position:absolute;width:calc(30*var(--vh,1vh));height:calc(30*var(--vh,1vh));margin:-15vh 0 0 -15vh;border-radius:50%;background:rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.55);display:none}
 #joy.live{display:block}
-#knob{position:absolute;left:50%;top:50%;width:12vh;height:12vh;margin:-6vh 0 0 -6vh;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 2px 8px #0008}
-.tb{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;font:800 clamp(12px,4.2vh,18px) system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px #000;border:2px solid rgba(255,255,255,.6);box-shadow:0 2px 8px #0006;line-height:1.05;user-select:none;-webkit-user-select:none}
-.tb small{font-size:clamp(8px,2.6vh,11px);font-weight:700;opacity:.9}
+#knob{position:absolute;left:50%;top:50%;width:calc(12*var(--vh,1vh));height:calc(12*var(--vh,1vh));margin:-6vh 0 0 -6vh;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 2px 8px #0008}
+.tb{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;font:800 clamp(12px,calc(4.2*var(--vh,1vh)),18px) system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px #000;border:2px solid rgba(255,255,255,.6);box-shadow:0 2px 8px #0006;line-height:1.05;user-select:none;-webkit-user-select:none}
+.tb small{font-size:clamp(8px,calc(2.6*var(--vh,1vh)),11px);font-weight:700;opacity:.9}
 .tb.on{filter:brightness(1.6);transform:scale(.92);border-color:#fff}
-#sl,#sr{bottom:calc(6vh + env(safe-area-inset-bottom));width:30vh;height:30vh;border-radius:22%;background:rgba(0,0,0,.35);font-size:clamp(20px,9vh,40px)}
+#sl,#sr{bottom:calc(calc(6*var(--vh,1vh)) + env(safe-area-inset-bottom));width:calc(30*var(--vh,1vh));height:calc(30*var(--vh,1vh));border-radius:22%;background:rgba(0,0,0,.35);font-size:clamp(20px,calc(9*var(--vh,1vh)),40px)}
 #sl{left:calc(3vw + env(safe-area-inset-left))}
-#sr{left:calc(3vw + 34vh + env(safe-area-inset-left))}
-#gas{right:calc(3vw + env(safe-area-inset-right));bottom:calc(6vh + env(safe-area-inset-bottom));width:32vh;height:32vh;background:rgba(40,160,70,.75)}
-#brk{right:calc(3vw + 35vh + env(safe-area-inset-right));bottom:calc(4vh + env(safe-area-inset-bottom));width:24vh;height:24vh;background:rgba(200,50,40,.75)}
-#act{right:calc(3vw + 31vh + env(safe-area-inset-right));bottom:calc(33vh + env(safe-area-inset-bottom));width:19vh;height:19vh;background:rgba(30,90,200,.75);font-size:clamp(14px,6vh,24px)}
-#door{right:calc(3vw + 5vh + env(safe-area-inset-right));bottom:calc(40vh + env(safe-area-inset-bottom));width:19vh;height:19vh;background:rgba(210,150,20,.8);font-size:clamp(14px,6vh,24px)}
+#sr{left:calc(3vw + calc(34*var(--vh,1vh)) + env(safe-area-inset-left))}
+#gas{right:calc(3vw + env(safe-area-inset-right));bottom:calc(calc(6*var(--vh,1vh)) + env(safe-area-inset-bottom));width:calc(32*var(--vh,1vh));height:calc(32*var(--vh,1vh));background:rgba(40,160,70,.75)}
+#brk{right:calc(3vw + calc(35*var(--vh,1vh)) + env(safe-area-inset-right));bottom:calc(calc(4*var(--vh,1vh)) + env(safe-area-inset-bottom));width:calc(24*var(--vh,1vh));height:calc(24*var(--vh,1vh));background:rgba(200,50,40,.75)}
+#act{right:calc(3vw + calc(31*var(--vh,1vh)) + env(safe-area-inset-right));bottom:calc(calc(33*var(--vh,1vh)) + env(safe-area-inset-bottom));width:calc(19*var(--vh,1vh));height:calc(19*var(--vh,1vh));background:rgba(30,90,200,.75);font-size:clamp(14px,calc(6*var(--vh,1vh)),24px)}
+#door{right:calc(3vw + calc(5*var(--vh,1vh)) + env(safe-area-inset-right));bottom:calc(calc(40*var(--vh,1vh)) + env(safe-area-inset-bottom));width:calc(19*var(--vh,1vh));height:calc(19*var(--vh,1vh));background:rgba(210,150,20,.8);font-size:clamp(14px,calc(6*var(--vh,1vh)),24px)}
 body.foot #brk,body.foot #sl,body.foot #sr{display:none}
 body.foot #gas{background:rgba(40,120,200,.75)}
 #tdbg{position:absolute;left:50%;top:22%;transform:translateX(-50%);background:rgba(0,0,0,.7);color:#fff;font:12px/1.4 monospace;padding:6px 10px;border-radius:8px;display:none;white-space:pre}
@@ -313,7 +313,7 @@ body.titling #touch,body.titling #hud{visibility:hidden!important}
 #load .ltip{font:600 14px/1.4 var(--ui);margin-top:26px;opacity:.6;max-width:min(520px,80vw);text-align:center}
 /* ---- title screen ---- */
 #title2{background:linear-gradient(to top,rgba(4,8,12,.88) 0%,rgba(4,8,12,.55) 38%,rgba(0,0,0,0) 65%)}
-#title2 .tbox{margin-bottom:5vh;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+#title2 .tbox{margin-bottom:calc(5*var(--vh,1vh));text-shadow:0 2px 10px rgba(0,0,0,.8)}
 #title2 .tsub{font:700 14px var(--ui);letter-spacing:7px;opacity:.85}
 #title2 .tname{font:700 clamp(58px,10vw,124px)/.88 var(--disp);letter-spacing:3px;color:var(--gold);text-shadow:0 4px 0 rgba(0,0,0,.55),0 0 30px rgba(0,0,0,.5)}
 #title2 .ttag{font:600 20px var(--ui);letter-spacing:.5px;margin:6px 0 18px}
@@ -347,13 +347,13 @@ body.touch #dlg .who{font-size:19px}
 body.touch #banner .big{font-size:44px}
 body.touch #banner .small{font-size:14px}
 body.touch #count{font-size:90px}
-body.touch #journal .card{padding:14px 18px;max-height:86vh;overflow:auto;font-size:14px}
+body.touch #journal .card{padding:14px 18px;max-height:calc(86*var(--vh,1vh));overflow:auto;font-size:14px}
 body.touch #journal h2{font-size:28px}
-body.touch #load b{font-size:clamp(40px,15vh,72px);margin-bottom:12px}
+body.touch #load b{font-size:clamp(40px,calc(15*var(--vh,1vh)),72px);margin-bottom:12px}
 body.touch #load .ltip{margin-top:14px}
-body.touch #title2 .tbox{margin-bottom:4vh}
+body.touch #title2 .tbox{margin-bottom:calc(4*var(--vh,1vh))}
 body.touch #title2 .tsub{font-size:11px;letter-spacing:5px}
-body.touch #title2 .tname{font-size:clamp(40px,16vh,86px)}
+body.touch #title2 .tname{font-size:clamp(40px,calc(16*var(--vh,1vh)),86px)}
 body.touch #title2 .ttag{font-size:15px;margin:2px 0 10px}
 body.touch #title2 .tkeys{font-size:13px;gap:6px 16px}
 body.touch #title2 .tstart{font-size:26px;margin-top:12px;padding:9px 30px 5px}
@@ -361,11 +361,11 @@ body.touch #title2 .tcred{margin-top:10px;font-size:9px}
 @media (max-height:340px){body.touch #title2 .tkeys{display:none}}
 /* phone right edge, all sized from the screen height so nothing overlaps on short screens:
    map top-right, MENU / CAMERA / HORN in a column just left of it, action buttons in the thumb arc below */
-body.touch #mini{width:27vh;height:27vh;top:calc(2vh + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));border-width:2px}
-body.touch #row{flex-direction:column;align-items:stretch;gap:1.2vh;top:calc(2vh + env(safe-area-inset-top));right:calc(27vh + 18px + env(safe-area-inset-right))}
-body.touch #row button{height:8vh;min-height:22px;padding:0 9px;font-size:clamp(9px,3.1vh,12px)!important;line-height:1}
-body.touch #menu{top:calc(2vh + 27vh + 8px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right))}
-body.touch #door{bottom:calc(42vh + env(safe-area-inset-bottom))}
+body.touch #mini{width:calc(27*var(--vh,1vh));height:calc(27*var(--vh,1vh));top:calc(calc(2*var(--vh,1vh)) + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));border-width:2px}
+body.touch #row{flex-direction:column;align-items:stretch;gap:calc(1.2*var(--vh,1vh));top:calc(calc(2*var(--vh,1vh)) + env(safe-area-inset-top));right:calc(calc(27*var(--vh,1vh)) + 18px + env(safe-area-inset-right))}
+body.touch #row button{height:calc(8*var(--vh,1vh));min-height:22px;padding:0 9px;font-size:clamp(9px,calc(3.1*var(--vh,1vh)),12px)!important;line-height:1}
+body.touch #menu{top:calc(calc(2*var(--vh,1vh)) + calc(27*var(--vh,1vh)) + 8px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right))}
+body.touch #door{bottom:calc(calc(42*var(--vh,1vh)) + env(safe-area-inset-bottom))}
 </style>
 <script>
 // ui v2.5.0: loading progress, tips, and the right start words for phone or keyboard
@@ -390,6 +390,20 @@ body.touch #door{bottom:calc(42vh + env(safe-area-inset-bottom))}
     const k = t.querySelector('.tkeys');
     if (k && touch) k.innerHTML = '<span><kbd>&#9664; &#9654;</kbd> left thumb steers</span><span><kbd>GAS</kbd> right thumb drives</span><span><kbd>E</kbd> talk / act</span><span><kbd>F</kbd> get in / out</span><span><kbd>MENU</kbd> jobs &amp; more</span>';
     return true; };
+  // real visible height, updated when the address bar shows or hides
+  const setVh = () => document.documentElement.style.setProperty('--vh', ((window.visualViewport ? visualViewport.height : innerHeight) / 100) + 'px');
+  setVh(); addEventListener('resize', setVh); addEventListener('orientationchange', () => setTimeout(setVh, 300)); if (window.visualViewport) visualViewport.addEventListener('resize', setVh);
+  // safety check on the real screen: the map must never sit under F; shrink the map if it would
+  const guard = () => { if (!touch) return; const m = document.getElementById('mini'), d = document.getElementById('door'), g = document.getElementById('gas'); if (!m || !d || d.offsetParent === null) return;
+    m.style.width = m.style.height = ''; d.style.bottom = ''; let mr = m.getBoundingClientRect(), dr = d.getBoundingClientRect();
+    const hits = () => mr.bottom + 6 > dr.top && mr.left < dr.right && dr.left < mr.right;
+    if (!hits()) return;
+    // 1) move F down until it clears the map (but not into GAS)
+    const gr = g.getBoundingClientRect(), H = innerHeight, want = H - (mr.bottom + 8) - dr.height, floor = H - gr.top - dr.height * 0.25;
+    d.style.bottom = Math.max(floor, want) + 'px'; dr = d.getBoundingClientRect();
+    // 2) still touching on a very short screen: shrink the map to fit above F
+    if (hits()) { const sz = Math.max(48, dr.top - 8 - mr.top); m.style.width = m.style.height = sz + 'px'; } };
+  addEventListener('resize', () => setTimeout(guard, 350)); setInterval(guard, 1500);
   let fixed = false; new MutationObserver(() => { const has = !!document.getElementById('title2'); document.body.classList.toggle('titling', has); if (has && !fixed) fixed = fixTitle(); }).observe(document.body, { childList: true });
 })();
 </script>

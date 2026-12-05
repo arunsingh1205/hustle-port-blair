@@ -13,6 +13,12 @@ if 'ui v2.5.0' in html: raise SystemExit('already applied')
 rep("const t2 = $('title2'); if (t2 && t2.offsetParent !== null && getComputedStyle(t2).display !== 'none' && getComputedStyle(t2).visibility !== 'hidden') return true;",
     "if ($('title2')) return true;")
 
+# engine sound: silent on foot, a faint soft hum when parked (it was a constant clicky "t-t-t-t" at idle)
+rep("SND.g.gain.setTargetAtTime(0.018 + throttle * 0.018 + Math.min(v, 15) * 0.0007, t, 0.15);",
+    "const idle = v < 0.4 && throttle < 0.05; SND.g.gain.setTargetAtTime(window.__onFoot ? 0 : idle ? 0.004 : 0.012 + throttle * 0.016 + Math.min(v, 15) * 0.0007, t, 0.25);")
+rep("SND.f.frequency.setTargetAtTime(380 + v * 22 + throttle * 220, t, 0.1);",
+    "SND.f.frequency.setTargetAtTime((v < 0.4 && throttle < 0.05) ? 160 : 380 + v * 22 + throttle * 220, t, 0.1);")
+
 # loading screen markup: logo, progress bar, tip
 rep('<div id="load"><b>PORT BLAIR HUSTLE</b><span id="loadmsg">Loading Port Blair…</span></div>',
     '<div id="load"><div class="lsub">ANDAMAN &amp; NICOBAR ISLANDS</div><b>PORT BLAIR HUSTLE</b>'
@@ -154,10 +160,30 @@ body.touch #door{bottom:calc(42vh + env(safe-area-inset-bottom))}
     const k = t.querySelector('.tkeys');
     if (k && touch) k.innerHTML = '<span><kbd>&#9664; &#9654;</kbd> left thumb steers</span><span><kbd>GAS</kbd> right thumb drives</span><span><kbd>E</kbd> talk / act</span><span><kbd>F</kbd> get in / out</span><span><kbd>MENU</kbd> jobs &amp; more</span>';
     return true; };
+  // real visible height, updated when the address bar shows or hides
+  const setVh = () => document.documentElement.style.setProperty('--vh', ((window.visualViewport ? visualViewport.height : innerHeight) / 100) + 'px');
+  setVh(); addEventListener('resize', setVh); addEventListener('orientationchange', () => setTimeout(setVh, 300)); if (window.visualViewport) visualViewport.addEventListener('resize', setVh);
+  // safety check on the real screen: the map must never sit under F; shrink the map if it would
+  const guard = () => { if (!touch) return; const m = document.getElementById('mini'), d = document.getElementById('door'), g = document.getElementById('gas'); if (!m || !d || d.offsetParent === null) return;
+    m.style.width = m.style.height = ''; d.style.bottom = ''; let mr = m.getBoundingClientRect(), dr = d.getBoundingClientRect();
+    const hits = () => mr.bottom + 6 > dr.top && mr.left < dr.right && dr.left < mr.right;
+    if (!hits()) return;
+    // 1) move F down until it clears the map (but not into GAS)
+    const gr = g.getBoundingClientRect(), H = innerHeight, want = H - (mr.bottom + 8) - dr.height, floor = H - gr.top - dr.height * 0.25;
+    d.style.bottom = Math.max(floor, want) + 'px'; dr = d.getBoundingClientRect();
+    // 2) still touching on a very short screen: shrink the map to fit above F
+    if (hits()) { const sz = Math.max(48, dr.top - 8 - mr.top); m.style.width = m.style.height = sz + 'px'; } };
+  addEventListener('resize', () => setTimeout(guard, 350)); setInterval(guard, 1500);
   let fixed = false; new MutationObserver(() => { const has = !!document.getElementById('title2'); document.body.classList.toggle('titling', has); if (has && !fixed) fixed = fixTitle(); }).observe(document.body, { childList: true });
 })();
 </script>
 """
 rep('</body>', UI + '</body>')
+# size phone controls from the real visible height (--vh, set by script), not CSS vh, which on phones
+# counts the browser's address bar as screen and pushes bottom-anchored buttons up into the map
+import re
+def vhfix(css): return re.sub(r'(?<![\w.-])(\d+(?:\.\d+)?)vh\b', r'calc(\1*var(--vh,1vh))', css)
+a = html.index('/* v2.4.0 touch */'); b = html.index('</style>', a); html = html[:a] + vhfix(html[a:b]) + html[b:]
+a = html.index('<style id="ui250">'); b = html.index('</style>', a); html = html[:a] + vhfix(html[a:b]) + html[b:]
 open(out, 'w').write(html)
 print('DONE ui v2.5.0 ->', out)
