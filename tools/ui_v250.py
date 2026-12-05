@@ -23,6 +23,17 @@ rep("o.connect(og); og.connect(SND.master); o.start(); lfo.start(); AMB.cricket 
 rep("SND.f.frequency.setTargetAtTime(380 + v * 22 + throttle * 220, t, 0.1);",
     "SND.f.frequency.setTargetAtTime((v < 0.4 && throttle < 0.05) ? 160 : 380 + v * 22 + throttle * 220, t, 0.1);")
 
+# phones: steady 30 frames a second (about half the work, so far less heat); GRAPHICS: HIGH lifts the cap
+rep("const __mob = matchMedia('(pointer: coarse)').matches;", "const __mob = matchMedia('(pointer: coarse)').matches; window.__fpsCap = __mob ? 30 : 0;")
+rep("renderer.setAnimationLoop(() => {", "renderer.setAnimationLoop((__tms) => { if (window.__fpsCap && __tms - (window.__lastF || 0) < 1000 / window.__fpsCap - 3) return; window.__lastF = __tms;")
+# resolution: judge phones against the 30 fps target (not 60), so a capped phone is not mistaken for a slow one and blurred
+rep("const AR = { t: 0, n: 0, sum: 0, pr: Math.min(devicePixelRatio, __mob ? 1 : 1.5), max: Math.min(devicePixelRatio, __mob ? 1.5 : 2) };",
+    "const AR = { t: 0, n: 0, sum: 0, pr: Math.min(devicePixelRatio, __mob ? 1.1 : 1.5), max: Math.min(devicePixelRatio, __mob ? 1.3 : 2) };")
+rep("if (avg > 0.026 && pr > (__mob ? 0.7 : 1)) pr = Math.max(__mob ? 0.7 : 1, pr - 0.15); else if (avg < 0.0135 && pr < AR.max)",
+    "if (avg > (__mob ? 0.046 : 0.026) && pr > (__mob ? 0.8 : 1)) pr = Math.max(__mob ? 0.8 : 1, pr - 0.1); else if (avg < (__mob ? 0.037 : 0.0135) && pr < AR.max)")
+rep("const v = window.__toggleHQ(); b.textContent = v ? 'GRAPHICS: HIGH' : 'GRAPHICS: FAST';",
+    "const v = window.__toggleHQ(); window.__fpsCap = v ? 0 : 30; b.textContent = v ? 'GRAPHICS: HIGH (60 FPS, WARMER)' : 'GRAPHICS: FAST';")
+
 # loading screen markup: logo, progress bar, tip
 rep('<div id="load"><b>PORT BLAIR HUSTLE</b><span id="loadmsg">Loading Port Blair…</span></div>',
     '<div id="load"><div class="lsub">ANDAMAN &amp; NICOBAR ISLANDS</div><b>PORT BLAIR HUSTLE</b>'
@@ -96,6 +107,15 @@ body.titling #touch,body.titling #hud{visibility:hidden!important}
 #title2 .tstart kbd{display:none}
 @keyframes tp2{50%{transform:scale(1.05)}}
 #title2 .tcred{font:600 11px var(--ui);letter-spacing:.3px;opacity:.5}
+/* ---- touch buttons: dark glass, thin outlines (no toy colours) ---- */
+.tb{background:rgba(12,16,22,.42)!important;border:1.5px solid rgba(255,255,255,.42)!important;box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14)!important;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.tb.on{background:rgba(255,197,49,.26)!important;border-color:var(--gold)!important;filter:none!important;transform:scale(.94)}
+#gas{border:2px solid rgba(255,197,49,.9)!important;color:var(--gold)}
+#brk{border-color:rgba(255,110,96,.75)!important}
+#sl,#sr{background:rgba(12,16,22,.32)!important;color:rgba(255,255,255,.92)}
+#joy{background:rgba(12,16,22,.28);border:1.5px solid rgba(255,255,255,.4)} #knob{background:rgba(255,255,255,.78)}
+#row button,#menu button{background:rgba(12,16,22,.5)!important;border:1px solid rgba(255,255,255,.3)!important}
+#menu{background:rgba(9,13,19,.88)!important;border:1px solid var(--line)}
 /* ---- touch buttons in the game font ---- */
 .tb{font-family:var(--disp)!important;font-weight:600!important;letter-spacing:1px}
 .tb small{font-family:var(--ui);letter-spacing:.8px}

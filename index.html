@@ -173,7 +173,7 @@ body.journal #bJ{display:inline-block!important}
     if (b.id === 'bMenu') { $('menu').classList.toggle('open'); return; }
     if (b.id === 'bClose') { $('menu').classList.remove('open'); return; }
     if (b.id === 'bDbg') { document.body.classList.toggle('tdbg'); $('menu').classList.remove('open'); return; }
-    if (b.id === 'bGfx') { if (window.__toggleHQ) { const v = window.__toggleHQ(); b.textContent = v ? 'GRAPHICS: HIGH' : 'GRAPHICS: FAST'; } $('menu').classList.remove('open'); return; }
+    if (b.id === 'bGfx') { if (window.__toggleHQ) { const v = window.__toggleHQ(); window.__fpsCap = v ? 0 : 30; b.textContent = v ? 'GRAPHICS: HIGH (60 FPS, WARMER)' : 'GRAPHICS: FAST'; } $('menu').classList.remove('open'); return; }
     if (b.dataset.k) { tap(b.dataset.k); if (b.closest('#menu')) $('menu').classList.remove('open'); } }, { passive: false }));
   const hookDlg = () => { const d = $('dlg'); if (!d) return setTimeout(hookDlg, 1000); d.addEventListener('click', () => tap('Enter')); }; hookDlg();
   document.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -234,7 +234,7 @@ body.journal #bJ{display:inline-block!important}
 <script id="landmarks" type="application/json"></script>
 <script>
 (() => {
-  const files = ["data", "models", "chars", "backdrop", "facades", "realism", "carmodels", "crowd", "landmarks"], TOTAL = 34624427;
+  const files = ["data", "models", "chars", "backdrop", "facades", "realism", "carmodels", "crowd", "landmarks"], TOTAL = 39864523;
   const show = (t, bad) => { const m = document.getElementById('loadmsg'); if (m) { m.textContent = t; if (bad) m.style.color = '#ff8a7a'; } };
   const report = (t) => { const ld = document.getElementById('load');
     if (ld && ld.style.display !== 'none') { show(t, true); return; }
@@ -322,6 +322,15 @@ body.titling #touch,body.titling #hud{visibility:hidden!important}
 #title2 .tstart kbd{display:none}
 @keyframes tp2{50%{transform:scale(1.05)}}
 #title2 .tcred{font:600 11px var(--ui);letter-spacing:.3px;opacity:.5}
+/* ---- touch buttons: dark glass, thin outlines (no toy colours) ---- */
+.tb{background:rgba(12,16,22,.42)!important;border:1.5px solid rgba(255,255,255,.42)!important;box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14)!important;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.tb.on{background:rgba(255,197,49,.26)!important;border-color:var(--gold)!important;filter:none!important;transform:scale(.94)}
+#gas{border:2px solid rgba(255,197,49,.9)!important;color:var(--gold)}
+#brk{border-color:rgba(255,110,96,.75)!important}
+#sl,#sr{background:rgba(12,16,22,.32)!important;color:rgba(255,255,255,.92)}
+#joy{background:rgba(12,16,22,.28);border:1.5px solid rgba(255,255,255,.4)} #knob{background:rgba(255,255,255,.78)}
+#row button,#menu button{background:rgba(12,16,22,.5)!important;border:1px solid rgba(255,255,255,.3)!important}
+#menu{background:rgba(9,13,19,.88)!important;border:1px solid var(--line)}
 /* ---- touch buttons in the game font ---- */
 .tb{font-family:var(--disp)!important;font-weight:600!important;letter-spacing:1px}
 .tb small{font-family:var(--ui);letter-spacing:.8px}

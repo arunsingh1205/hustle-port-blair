@@ -95,7 +95,7 @@ function nearestRoad(x, z) {
 
 // ---------- renderer / scene ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-const __mob = matchMedia('(pointer: coarse)').matches; renderer.setPixelRatio(Math.min(devicePixelRatio, __mob ? 1 : 1.5));
+const __mob = matchMedia('(pointer: coarse)').matches; window.__fpsCap = __mob ? 30 : 0; renderer.setPixelRatio(Math.min(devicePixelRatio, __mob ? 1 : 1.5));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.85;
@@ -1504,11 +1504,11 @@ function fixRiders() {
 }
 
 // keep ~60 fps: lower the render resolution when frames get slow, raise it again when there is headroom
-const AR = { t: 0, n: 0, sum: 0, pr: Math.min(devicePixelRatio, __mob ? 1 : 1.5), max: Math.min(devicePixelRatio, __mob ? 1.5 : 2) };
+const AR = { t: 0, n: 0, sum: 0, pr: Math.min(devicePixelRatio, __mob ? 1.1 : 1.5), max: Math.min(devicePixelRatio, __mob ? 1.3 : 2) };
 function adaptRes(dt) {
   AR.t += dt; AR.n++; AR.sum += dt; if (AR.t < 2.5) return;
   const avg = AR.sum / AR.n; AR.t = AR.n = AR.sum = 0; let pr = AR.pr;
-  if (avg > 0.026 && pr > (__mob ? 0.7 : 1)) pr = Math.max(__mob ? 0.7 : 1, pr - 0.15); else if (avg < 0.0135 && pr < AR.max) pr = Math.min(AR.max, pr + 0.25);
+  if (avg > (__mob ? 0.046 : 0.026) && pr > (__mob ? 0.8 : 1)) pr = Math.max(__mob ? 0.8 : 1, pr - 0.1); else if (avg < (__mob ? 0.037 : 0.0135) && pr < AR.max) pr = Math.min(AR.max, pr + 0.25);
   if (pr !== AR.pr) { AR.pr = pr; renderer.setPixelRatio(pr); if (composer) composer.setPixelRatio(pr); }
 }
 
@@ -3921,7 +3921,7 @@ async function start() {
   console.log("start-up complete");
   camera.position.set(car.x, car.y + 40, car.z - 40);
   $('load').style.display = 'none';
-  renderer.setAnimationLoop(() => {
+  renderer.setAnimationLoop((__tms) => { if (window.__fpsCap && __tms - (window.__lastF || 0) < 1000 / window.__fpsCap - 3) return; window.__lastF = __tms;
     const dt = Math.min(clock.getDelta(), 0.05);
     const info = stepCar(dt); stepTraffic(dt); hustle(dt, info); tick090(dt); tickLook(); if (PL.onFoot) footCamera(dt); else stepCamera(dt); postCam(dt); adaptRes(dt); updateChunks(dt); carTick(dt); tick120(dt); tickCrowd(dt); tick150(dt); tick160(dt); tick180(dt); tick200(dt); tick201(dt); tick204(dt); tick210(dt);
     hudT += dt; if (hudT > 0.15) { hudT = 0; $('speed').innerHTML = `${Math.round(Math.abs(car.speed) * 3.6)}<small> km/h</small>`; $('zone').textContent = '📍 ' + zoneName(info.road); drawMinimap(); }
