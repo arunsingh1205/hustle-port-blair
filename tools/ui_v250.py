@@ -105,7 +105,7 @@ body.touch #speed{font-size:34px;bottom:calc(2px + env(safe-area-inset-bottom))}
 body.touch #speed small{font-size:11px}
 body.touch #prompt{font-size:14px;padding:5px 14px 5px 7px;top:54%}
 body.touch #prompt kbd,body.touch #dlg kbd{font-size:15px;min-width:22px}
-body.touch #toast{font-size:13px;max-width:46vw}
+body.touch #toast{font-size:13px;max-width:38vw}
 body.touch #dlg{font-size:15px;padding:9px 14px}
 body.touch #dlg .who{font-size:19px}
 body.touch #banner .big{font-size:44px}
@@ -123,6 +123,13 @@ body.touch #title2 .tkeys{font-size:13px;gap:6px 16px}
 body.touch #title2 .tstart{font-size:26px;margin-top:12px;padding:9px 30px 5px}
 body.touch #title2 .tcred{margin-top:10px;font-size:9px}
 @media (max-height:340px){body.touch #title2 .tkeys{display:none}}
+/* phone right edge, all sized from the screen height so nothing overlaps on short screens:
+   map top-right, MENU / CAMERA / HORN in a column just left of it, action buttons in the thumb arc below */
+body.touch #mini{width:27vh;height:27vh;top:calc(2vh + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));border-width:2px}
+body.touch #row{flex-direction:column;align-items:stretch;gap:1.2vh;top:calc(2vh + env(safe-area-inset-top));right:calc(27vh + 18px + env(safe-area-inset-right))}
+body.touch #row button{height:8vh;min-height:22px;padding:0 9px;font-size:clamp(9px,3.1vh,12px)!important;line-height:1}
+body.touch #menu{top:calc(2vh + 27vh + 8px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right))}
+body.touch #door{bottom:calc(42vh + env(safe-area-inset-bottom))}
 </style>
 <script>
 // ui v2.5.0: loading progress, tips, and the right start words for phone or keyboard
