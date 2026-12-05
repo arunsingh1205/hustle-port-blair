@@ -361,13 +361,14 @@ let mapCanvas;
 function buildMinimap() {
   const W = (HM.x1 - HM.x0) * MAP_SCALE, H = (HM.y1 - HM.y0) * MAP_SCALE;
   mapCanvas = document.createElement('canvas'); mapCanvas.width = W; mapCanvas.height = H; const g = mapCanvas.getContext('2d');
-  const img = g.createImageData(W, H);
-  for (let py = 0; py < H; py++) for (let px = 0; px < W; px++) {
-    const X = HM.x0 + px / MAP_SCALE, Z = -(HM.y1 - py / MAP_SCALE); const h = heightAt(X, Z); const i = (py * W + px) * 4;
+  const DS = 6, w6 = Math.ceil(W / DS), h6 = Math.ceil(H / DS), c6 = document.createElement('canvas'); c6.width = w6; c6.height = h6; const g6 = c6.getContext('2d');
+  const img = g6.createImageData(w6, h6);
+  for (let py = 0; py < h6; py++) for (let px = 0; px < w6; px++) {
+    const X = HM.x0 + px * DS / MAP_SCALE, Z = -(HM.y1 - py * DS / MAP_SCALE); const h = heightAt(X, Z); const i = (py * w6 + px) * 4;
     if (h < 0.35) { img.data[i] = 28; img.data[i + 1] = 105; img.data[i + 2] = 130; } else { const s = Math.min(1, h / 90); img.data[i] = 50 + s * 60; img.data[i + 1] = 85 + s * 40; img.data[i + 2] = 45 + s * 20; }
     img.data[i + 3] = 255;
   }
-  g.putImageData(img, 0, 0);
+  g6.putImageData(img, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(c6, 0, 0, w6 * DS, h6 * DS);
   const toPx = (x, z) => [(x - HM.x0) * MAP_SCALE, (HM.y1 + z) * MAP_SCALE];
   g.fillStyle = '#c9b99a'; for (const p of polys) { g.beginPath(); p.forEach(([x, z], i) => { const [a, b] = toPx(x, z); i ? g.lineTo(a, b) : g.moveTo(a, b); }); g.fill(); }
   g.lineCap = 'round';
@@ -3915,7 +3916,7 @@ async function start() {
     ["initV210", () => { initV210(); }]
   ];
   for (let __i = 0; __i < __steps.length; __i++) { const [__n, __f] = __steps[__i]; $('loadmsg').textContent = 'Building Port Blair… ' + (__i + 1) + ' / ' + __steps.length + ' (' + __n + ')'; await new Promise((r) => setTimeout(r, 30));
-    try { __f(); } catch (e) { console.error(__n, e); window.__bootErr = (window.__bootErr || []).concat(__n + ': ' + (e && e.message || e)); } }
+    const __t0 = performance.now(); try { __f(); } catch (e) { console.error(__n, e); window.__bootErr = (window.__bootErr || []).concat(__n + ': ' + (e && e.message || e)); } (window.__stepMs = window.__stepMs || []).push([__n, Math.round(performance.now() - __t0)]); }
   if (window.__bootErr) setTimeout(() => { throw new Error('Some parts did not load: ' + window.__bootErr.join(' | ')); }, 2000);
   console.log("start-up complete");
   camera.position.set(car.x, car.y + 40, car.z - 40);

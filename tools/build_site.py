@@ -33,9 +33,22 @@ stmts = [x.strip() for x in game[i0:i1].split('; ') if x.strip()]
 stmts = [x[:-1] if x.endswith(';') else x for x in stmts]
 steps = ',\n    '.join('[%s, () => { %s; }]' % (json.dumps(re.match(r'[\w.]+', x).group(0)), x) for x in stmts)
 runner = ('const __steps = [\n    %s\n  ];\n  for (let __i = 0; __i < __steps.length; __i++) { const [__n, __f] = __steps[__i]; $(\'loadmsg\').textContent = \'Building Port Blair… \' + (__i + 1) + \' / \' + __steps.length + \' (\' + __n + \')\'; await new Promise((r) => setTimeout(r, 30));\n'
-          '    try { __f(); } catch (e) { console.error(__n, e); window.__bootErr = (window.__bootErr || []).concat(__n + \': \' + (e && e.message || e)); } }\n  if (window.__bootErr) setTimeout(() => { throw new Error(\'Some parts did not load: \' + window.__bootErr.join(\' | \')); }, 2000);\n ') % steps
+          '    const __t0 = performance.now(); try { __f(); } catch (e) { console.error(__n, e); window.__bootErr = (window.__bootErr || []).concat(__n + \': \' + (e && e.message || e)); } (window.__stepMs = window.__stepMs || []).push([__n, Math.round(performance.now() - __t0)]); }\n  if (window.__bootErr) setTimeout(() => { throw new Error(\'Some parts did not load: \' + window.__bootErr.join(\' | \')); }, 2000);\n ') % steps
 game = game[:i0] + runner + game[i1:]
 print('start-up steps:', len(stmts))
+# the minimap's land colour is worked out at 1/6 size and stretched up (36x less work): it took most of the start-up time
+a = '''  const img = g.createImageData(W, H);
+  for (let py = 0; py < H; py++) for (let px = 0; px < W; px++) {
+    const X = HM.x0 + px / MAP_SCALE, Z = -(HM.y1 - py / MAP_SCALE); const h = heightAt(X, Z); const i = (py * W + px) * 4;'''
+b = '''  const DS = 6, w6 = Math.ceil(W / DS), h6 = Math.ceil(H / DS), c6 = document.createElement('canvas'); c6.width = w6; c6.height = h6; const g6 = c6.getContext('2d');
+  const img = g6.createImageData(w6, h6);
+  for (let py = 0; py < h6; py++) for (let px = 0; px < w6; px++) {
+    const X = HM.x0 + px * DS / MAP_SCALE, Z = -(HM.y1 - py * DS / MAP_SCALE); const h = heightAt(X, Z); const i = (py * w6 + px) * 4;'''
+assert game.count(a) == 1, 'minimap loop'
+game = game.replace(a, b)
+a2 = "  g.putImageData(img, 0, 0);\n  const toPx"
+assert game.count(a2) == 1, 'minimap put'
+game = game.replace(a2, "  g6.putImageData(img, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(c6, 0, 0, w6 * DS, h6 * DS);\n  const toPx")
 open(os.path.join(outd, 'game.js'), 'w').write(game)
 total = sum(sizes.values())
 LOADER = r"""<script>
