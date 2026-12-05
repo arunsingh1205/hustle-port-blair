@@ -326,7 +326,7 @@ function stepCar(dt) {
   if (!fwd && !back && Math.abs(car.speed) < 0.9 && Math.abs(car.pitch) < 0.22) car.speed = 0; // tyres hold on gentle slopes
   if (car.speed > MAX) car.speed -= (car.speed - MAX) * 2.5 * dt;
   car.speed = Math.max(-5, car.speed);
-  const steer = window.__onFoot ? 0 : (window.__touch && window.__touch.steer ? window.__touch.steer : (left ? 1 : 0) - (right ? 1 : 0)); /* v2.3.0 touch */
+  const steer = window.__onFoot ? 0 : (window.__touch && window.__touch.steer ? window.__touch.steer : (left ? 1 : 0) - (right ? 1 : 0)); /* v2.4.0 touch */
   const grip = raining ? 0.75 : 1;
   car.heading += steer * 1.9 * grip * Math.max(0.3, Math.min(1, Math.abs(car.speed) / 4)) * dt * Math.sign(car.speed || 1);
   const nx = car.x + Math.sin(car.heading) * car.speed * dt, nz = car.z + Math.cos(car.heading) * car.speed * dt;
