@@ -63,6 +63,10 @@ LOADER = r"""<script>
 </script>"""
 loader = LOADER.replace('__FILES__', json.dumps(ids)).replace('__TOTAL__', str(total))
 s = s[:i] + loader + s[j + len('</script>'):]
+# three.js is served from this site (lib/three), not a CDN: some mobile networks block cdn.jsdelivr.net
+s = s.replace('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js', './lib/three/three.module.js').replace('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/', './lib/three/addons/')
+a = "show('Downloaded. Starting the engine…');"
+s = s.replace(a, a + " setTimeout(() => { const ld = document.getElementById('load'), m = document.getElementById('loadmsg'); if (ld && ld.style.display !== 'none' && m && m.textContent.indexOf('Starting the engine') >= 0) show('The game engine is taking too long to start. Check your internet, then reload the page.', true); }, 30000);")
 open(os.path.join(outd, 'index.html'), 'w').write(s)
 print('site ->', outd, 'files', ids, 'decoder swaps', n, 'MB', round(total / 1048576, 1))
 for k, v in sizes.items():

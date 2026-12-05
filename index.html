@@ -57,7 +57,7 @@ body.journal #bJ{display:inline-block!important}
 @media (orientation:portrait){body.touch #rotate{display:flex}}
 
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./lib/three/three.module.js","three/addons/":"./lib/three/addons/"}}</script>
 </head><body>
 <div id="load"><b>PORT BLAIR HUSTLE</b><span id="loadmsg">Loading Port Blair…</span></div>
 <div id="hud"><div id="title">PORT BLAIR HUSTLE</div><div id="zone">📍 Port Blair</div>
@@ -214,7 +214,7 @@ body.journal #bJ{display:inline-block!important}
     else { t = await r.text(); got += t.length; tick(); }
     document.getElementById(id).textContent = t; };
   tick();
-  Promise.all(files.map(load)).then(() => { show('Downloaded. Starting the engine…'); const g = document.createElement('script'); g.type = 'module'; g.src = 'game.js'; g.onerror = () => report('Error: the game engine (three.js) could not be loaded. Check your internet and reload.'); document.body.appendChild(g); })
+  Promise.all(files.map(load)).then(() => { show('Downloaded. Starting the engine…'); setTimeout(() => { const ld = document.getElementById('load'), m = document.getElementById('loadmsg'); if (ld && ld.style.display !== 'none' && m && m.textContent.indexOf('Starting the engine') >= 0) show('The game engine is taking too long to start. Check your internet, then reload the page.', true); }, 30000); const g = document.createElement('script'); g.type = 'module'; g.src = 'game.js'; g.onerror = () => report('Error: the game engine (three.js) could not be loaded. Check your internet and reload.'); document.body.appendChild(g); })
     .catch((e) => show('Could not load the game: ' + e.message + '. Check your internet and reload.', true));
 })();
 </script></body></html>
